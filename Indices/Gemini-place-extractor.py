@@ -13,7 +13,7 @@ This is "Approach A" of the 3-step pipeline described in README.md:
           (pasting files into the Gemini web app by hand) -- as long as your
           manually-assembled places_raw.csv has the same columns, this phase
           doesn't care where the CSV came from.
-  Step 3 (separate script, enrich_places_geo.py, optional): add coordinates
+  Step 3 (separate script, Enrich-places-geo.py, optional): add coordinates
           and Wikipedia links to authorities_places.xml.
 
 What --phase extract does:
@@ -60,7 +60,7 @@ the final XML -- Gemini's pinyin/gloss output will not always be perfect,
 and a scholarly gazetteer is exactly the kind of thing worth a manual pass.
 
 This script does NOT fill in coordinates / geo_source / Wikipedia_link.
-That's step 3 -- run enrich_places_geo.py on authorities_places.xml
+That's step 3 -- run Enrich-places-geo.py on authorities_places.xml
 afterwards if you want those fields.
 """
 

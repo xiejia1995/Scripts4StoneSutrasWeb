@@ -7,7 +7,7 @@ Enrich-places-geo.py
 Step 3 (optional, separate from extraction): add coordinates, geo_source,
 and a Chinese-Wikipedia link to each <place> in authorities_places.xml.
 
-This is deliberately a separate script from gemini_place_extractor.py:
+This is deliberately a separate script from Gemini-place-extractor.py:
   - it doesn't need Gemini at all -- it talks to OpenStreetMap's Nominatim
     geocoder and the Wikipedia search API instead, so it works the same way
     regardless of whether authorities_places.xml came from Approach A (the

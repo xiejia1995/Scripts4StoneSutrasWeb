@@ -10,11 +10,11 @@ Step 1 (extract place names) -> Step 2 (dedupe + build XML) -> Step 3 (optional:
 ```
 
 - **Step 1** has two routes, depending on whether your Gemini API quota is available:
-  - **Route A**: call the Gemini API locally from code (`gemini_place_extractor.py`)
+  - **Route A**: call the Gemini API locally from code (`Gemini-place-extractor.py`)
   - **Route B**: manually paste the files into the Gemini web app -- no code needed
 - **Step 2** is identical regardless of which route you used: it dedupes the
   `places_raw.csv` from step 1 and builds `authorities_places.xml`.
-- **Step 3** is a standalone script, `enrich_places_geo.py`, that looks up
+- **Step 3** is a standalone script, `Enrich-places-geo.py`, that looks up
   coordinates and a Wikipedia link for each place in `authorities_places.xml`.
   It's fully decoupled from steps 1-2 and can be rerun on its own at any time
   (e.g. after you manually fix a few place names).
@@ -27,7 +27,7 @@ Step 1 (extract place names) -> Step 2 (dedupe + build XML) -> Step 3 (optional:
 pip install google-genai
 export GEMINI_API_KEY="your-key-here"   # or GOOGLE_API_KEY
 
-python gemini_place_extractor.py --phase extract --data-dir ./data --out-dir ./output
+python Gemini-place-extractor.py --phase extract --data-dir ./data --out-dir ./output
 ```
 
 - The script scans every XML file under `data/` and keeps only the ones
@@ -99,7 +99,7 @@ Whether `output/places_raw.csv` came from Route A or was hand-assembled via
 Route B, this command is identical (purely local, no API calls):
 
 ```bash
-python gemini_place_extractor.py --phase build-xml --out-dir ./output
+python Gemini-place-extractor.py --phase build-xml --out-dir ./output
 ```
 
 Output:
@@ -122,7 +122,7 @@ English gloss if there's no pinyin); if two places would get the same ID, a
 ```bash
 pip install requests
 
-python enrich_places_geo.py \
+python Enrich-places-geo.py \
   --in  output/authorities_places.xml \
   --out output/authorities_places.xml
 ```
@@ -146,7 +146,7 @@ For each `<place>`:
    than a fabricated coordinate.
 
 **One thing you must do before running this for real**: open
-`enrich_places_geo.py` and replace the placeholder email in `USER_AGENT`
+`Enrich-places-geo.py` and replace the placeholder email in `USER_AGENT`
 at the top with your real contact info (email or project URL). This is
 required by OSM Nominatim's usage policy -- anonymous/placeholder
 User-Agents can get rate-limited or blocked.
@@ -167,8 +167,8 @@ on its own at any time.
 
 | File | Purpose |
 |---|---|
-| `gemini_place_extractor.py` | Step 1 (Route A) + Step 2 |
-| `enrich_places_geo.py` | Step 3 (optional) |
+| `Gemini-place-extractor.py` | Step 1 (Route A) + Step 2 |
+| `Enrich-places-geo.py` | Step 3 (optional) |
 | `README.md` | this file |
 
 ---
@@ -186,11 +186,11 @@ on its own at any time.
 ```
 
 - **第一步**有两种方案，看你的 Gemini API 额度够不够：
-  - **方案 A**：本地代码调用 Gemini API（`gemini_place_extractor.py`）
+  - **方案 A**：本地代码调用 Gemini API（`Gemini-place-extractor.py`）
   - **方案 B**：手动把文件传到网页版 Gemini，不用写代码
 - **第二步**不管你用方案 A 还是方案 B，做的事完全一样：把第一步产出的
   `places_raw.csv` 去重、生成 `authorities_places.xml`。
-- **第三步**是独立脚本 `enrich_places_geo.py`，给 `authorities_places.xml` 里
+- **第三步**是独立脚本 `Enrich-places-geo.py`，给 `authorities_places.xml` 里
   每个地名查经纬度坐标和维基百科链接。跟前两步完全解耦，可以随时单独重跑
   （比如你手动改了几个地名之后，只想重新查一下坐标）。
 
@@ -202,7 +202,7 @@ on its own at any time.
 pip install google-genai
 export GEMINI_API_KEY="你的key"   # 也可以用 GOOGLE_API_KEY
 
-python gemini_place_extractor.py --phase extract --data-dir ./data --out-dir ./output
+python Gemini-place-extractor.py --phase extract --data-dir ./data --out-dir ./output
 ```
 
 - 脚本会扫描 `data/` 下所有 XML，只挑出根标签是 TEI
@@ -266,7 +266,7 @@ python gemini_place_extractor.py --phase extract --data-dir ./data --out-dir ./o
 下面这条命令完全一样（这一步纯本地处理，不调用任何 API）：
 
 ```bash
-python gemini_place_extractor.py --phase build-xml --out-dir ./output
+python Gemini-place-extractor.py --phase build-xml --out-dir ./output
 ```
 
 输出：
@@ -287,7 +287,7 @@ python gemini_place_extractor.py --phase build-xml --out-dir ./output
 ```bash
 pip install requests
 
-python enrich_places_geo.py \
+python Enrich-places-geo.py \
   --in  output/authorities_places.xml \
   --out output/authorities_places.xml
 ```
@@ -307,7 +307,7 @@ python enrich_places_geo.py \
 4. 什么都查不到的地名，会写 `<geo_source>None</geo_source>`（跟你原来样例
    XML 里 `Shieryan_Zhai` 那条一致），不会硬造坐标。
 
-**运行前必须做的一件事**：打开 `enrich_places_geo.py`，把顶部 `USER_AGENT`
+**运行前必须做的一件事**：打开 `Enrich-places-geo.py`，把顶部 `USER_AGENT`
 里的 `replace-with-your-email@example.com` 换成你真实的联系方式（邮箱或项目
 链接）。这是 OSM Nominatim 的使用政策要求——匿名/占位的 User-Agent 请求会被
 限流甚至拒绝。
@@ -326,6 +326,6 @@ python enrich_places_geo.py \
 
 | 文件 | 作用 |
 |---|---|
-| `gemini_place_extractor.py` | 第一步（方案 A）+ 第二步 |
-| `enrich_places_geo.py` | 第三步（可选） |
+| `Gemini-place-extractor.py` | 第一步（方案 A）+ 第二步 |
+| `Enrich-places-geo.py` | 第三步（可选） |
 | `README.md` | 本文件 |
